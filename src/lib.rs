@@ -65,7 +65,9 @@ impl MlPipeline {
     }
 
     pub fn add_feature(&mut self, feature: Feature) -> Result<(), MlError> {
-        if feature.name.trim().is_empty() { return Err(MlError::EmptyName); }
+        if feature.name.trim().is_empty() {
+            return Err(MlError::EmptyName);
+        }
         let id = feature.id.clone();
         if self.features.contains_key(&id) {
             return Err(MlError::DuplicateFeature(id.clone()));
@@ -74,11 +76,17 @@ impl MlPipeline {
         Ok(())
     }
 
-    pub fn add_step(&mut self, step: PipelineStep) { self.steps.insert(step.id.clone(), step); }
+    pub fn add_step(&mut self, step: PipelineStep) {
+        self.steps.insert(step.id.clone(), step);
+    }
 
-    pub fn feature_count(&self) -> usize { self.features.len() }
+    pub fn feature_count(&self) -> usize {
+        self.features.len()
+    }
 
-    pub fn step_count(&self) -> usize { self.steps.len() }
+    pub fn step_count(&self) -> usize {
+        self.steps.len()
+    }
 }
 
 #[cfg(test)]
@@ -95,7 +103,11 @@ mod tests {
     #[test]
     fn test_add_feature_aaa() {
         let mut p = MlPipeline::new("My Pipeline");
-        let f = Feature { id: "f1".into(), name: "age".into(), feature_type: FeatureType::Numerical };
+        let f = Feature {
+            id: "f1".into(),
+            name: "age".into(),
+            feature_type: FeatureType::Numerical,
+        };
         p.add_feature(f).unwrap();
         assert_eq!(p.feature_count(), 1);
     }
@@ -103,16 +115,28 @@ mod tests {
     #[test]
     fn test_empty_name_rejected_aaa() {
         let mut p = MlPipeline::new("My Pipeline");
-        let f = Feature { id: "x".into(), name: "".into(), feature_type: FeatureType::Numerical };
+        let f = Feature {
+            id: "x".into(),
+            name: "".into(),
+            feature_type: FeatureType::Numerical,
+        };
         assert!(p.add_feature(f).is_err());
     }
 
     #[test]
     fn test_duplicate_rejected_aaa() {
         let mut p = MlPipeline::new("My Pipeline");
-        let f = Feature { id: "x".into(), name: "X".into(), feature_type: FeatureType::Numerical };
+        let f = Feature {
+            id: "x".into(),
+            name: "X".into(),
+            feature_type: FeatureType::Numerical,
+        };
         p.add_feature(f).unwrap();
-        let f2 = Feature { id: "x".into(), name: "X".into(), feature_type: FeatureType::Numerical };
+        let f2 = Feature {
+            id: "x".into(),
+            name: "X".into(),
+            feature_type: FeatureType::Numerical,
+        };
         assert!(p.add_feature(f2).is_err());
     }
 }
