@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-data-ml — ML pipeline model CLI.
 //!
 //! Commands:

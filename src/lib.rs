@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-data-ml: ML pipeline model.
 //!
 //! Real implementation: pipelines, feature engineering, transformations, and validation.
