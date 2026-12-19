@@ -1,6 +1,6 @@
 ---
 name: sigmaos-data-ml-maintenance
-description: Maintain SigmaOS-data-ml (system): ML pipeline model.
+description: "Maintain SigmaOS-data-ml (system): ML pipeline model."
 ---
 
 # SigmaOS-data-ml Maintenance & Parity Skill
