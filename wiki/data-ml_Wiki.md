@@ -4,7 +4,7 @@ ML pipeline model
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-data-ml`
 - **Maturity:** Implemented
 - **Language:** rust
 
